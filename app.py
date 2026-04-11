@@ -1739,7 +1739,7 @@ def chat_to_pdf(messages, title="محادثة المستشار الاداري"):
         for _r, _b in _fonts:
             if os.path.exists(_r):
                 pdf.add_font("ar2", "", _r)
-                pdf.add_font("ar2", "B", _b if os.path.exists(_b) else _r)
+                pass
                 _ok = True
                 break
         if not _ok:
@@ -1752,7 +1752,7 @@ def chat_to_pdf(messages, title="محادثة المستشار الاداري"):
         pdf.set_fill_color(13, 79, 92)
         pdf.rect(0, 0, pdf.w, 20, 'F')
         pdf.set_text_color(255, 255, 255)
-        pdf.set_font("ar2", "B", 13)
+        pdf.set_font("ar2", "", 13)
         pdf.set_xy(10, 4)
         pdf.cell(_w, 10, _reshape("المستشار الاداري الذكي - جامعة ديالى"), align="R")
         pdf.set_y(24)
@@ -1777,7 +1777,7 @@ def chat_to_pdf(messages, title="محادثة المستشار الاداري"):
             txt = txt.replace("**", "").replace("##", "").replace("---", "").replace("*", "")
 
             is_user = msg.get("role") == "user"
-            pdf.set_font("ar2", "B", 10)
+            pdf.set_font("ar2", "", 10)
             pdf.set_text_color(13, 79, 92) if is_user else pdf.set_text_color(20, 100, 90)
             pdf.set_x(10)
             label = "المستخدم:" if is_user else "المستشار الاداري:"
@@ -2432,14 +2432,14 @@ if (conv) conv.scrollTop = conv.scrollHeight;
             for _r, _b in [("C:/Windows/Fonts/tahoma.ttf","C:/Windows/Fonts/tahomabd.ttf"),("C:/Windows/Fonts/arial.ttf","C:/Windows/Fonts/arialbd.ttf")]:
                 if os.path.exists(_r):
                     _pdf.add_font("xar","",_r)
-                    _pdf.add_font("xar","B",_b if os.path.exists(_b) else _r)
+                    pass
                     break
             _pdf.add_page()
             _pw = _pdf.w - 20
             _pdf.set_fill_color(13,79,92)
             _pdf.rect(0,0,_pdf.w,20,'F')
             _pdf.set_text_color(255,255,255)
-            _pdf.set_font("xar","B",13)
+            _pdf.set_font("xar","",13)
             _pdf.set_xy(10,4)
             _pdf.cell(_pw,10,_reshape("المستشار الاداري الذكي - جامعة ديالى"),align="R")
             _pdf.set_y(24)
@@ -2457,7 +2457,7 @@ if (conv) conv.scrollTop = conv.scrollHeight;
                 _txt = _re.sub(r'\*\*(.+?)\*\*',r'\1',_txt)
                 _txt = _txt.replace("**","").replace("##","").replace("---","").replace("*","")
                 _is_u = _msg.get("role")=="user"
-                _pdf.set_font("xar","B",10)
+                _pdf.set_font("xar","",10)
                 _pdf.set_text_color(13,79,92) if _is_u else _pdf.set_text_color(20,100,90)
                 _pdf.set_x(10)
                 _pdf.cell(_pw,7,_reshape("المستخدم:" if _is_u else "المستشار الاداري:"),align="R")
