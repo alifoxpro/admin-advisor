@@ -1602,7 +1602,7 @@ def process_file(uploaded_file):
     return {"type": "error", "content": "نوع غير مدعوم. المدعوم: PDF, DOCX, TXT, PNG, JPG"}
 
 # === OpenRouter API ===
-OPENROUTER_TEXT_MODEL = "openai/gpt-oss-120b:free"
+OPENROUTER_TEXT_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
 OPENROUTER_VISION_MODEL = "nvidia/nemotron-nano-12b-v2-vl:free"
 
 def call_openrouter(api_key, system, user_content, use_vision=False):
